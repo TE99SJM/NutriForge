@@ -1,0 +1,20 @@
+# NutriForge v0.1 — docker compose up -d --build   (or paste into a Portainer stack)
+services:
+  nutriforge:
+    build: .
+    image: nutriforge:0.1.0
+    container_name: nutriforge
+    restart: unless-stopped
+    ports:
+      - "${NUTRIFORGE_PORT:-8090}:8090"
+    environment:
+      # Import these USDA datasets automatically on first start (blank to disable)
+      NUTRIFORGE_AUTO_IMPORT: "${NUTRIFORGE_AUTO_IMPORT:-sr_legacy,foundation}"
+      # Download archives from fdc.nal.usda.gov when not already in ./data/imports
+      NUTRIFORGE_ALLOW_DOWNLOAD: "${NUTRIFORGE_ALLOW_DOWNLOAD:-true}"
+      NUTRIFORGE_LOG_LEVEL: "${NUTRIFORGE_LOG_LEVEL:-info}"
+    volumes:
+      # Database, USDA archives and backups. Point this at a NAS path if you like.
+      - "${NUTRIFORGE_DATA_PATH:-./data}:/data"
+    # The container runs as uid 1000. If ./data is owned by someone else, run:
+    #   sudo chown -R 1000:1000 ./data

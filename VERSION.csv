@@ -1,0 +1,2 @@
+version,date,branch,status,summary,changes,migration,breaking
+0.1.0,2026-12-09,release/v0.1.0,awaiting-approval,Foundation,"USDA SR Legacy + Foundation import with validation and updates; canonical nutrient catalog with provenance; missing vs zero; raw/cooked; portions and units; FTS search and filters; custom label ingredients; DRI reference data; backup/restore; responsive web UI; Docker + Compose; CIDER research, spec and tickets",0001_v010,no
